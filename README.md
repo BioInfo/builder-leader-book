@@ -102,7 +102,7 @@ The book makes the case; these two repos are the working setup behind it.
 - Site: [builder-leader.com](https://builder-leader.com)
 - Substack: [Run Data Run](https://rundatarun.io)
 - LinkedIn: [justinhaywardjohnson](https://www.linkedin.com/in/justinhaywardjohnson/)
-- X: [@bioinfo](https://x.com/bioinfo)
+- X: [@builderleader](https://x.com/builderleader)
 
 ## License
 
