@@ -23,7 +23,8 @@
 #      below are voice-canon-agnostic. They work as-is.
 #
 # Usage: scan.sh <chapter-file>
-# Outputs report to stdout. Non-zero exit if any blocker class hits.
+# Outputs report to stdout and exits 0. The last lines give the number of
+# blocker classes that hit. Exit 2 means a usage error.
 
 set -euo pipefail
 
@@ -116,12 +117,12 @@ BANNED_HITS=""
 for pat in "${BANNED_PATTERNS[@]}"; do
   HIT=$(grep -niE "$pat" "$BODY_FILE" || true)
   if [[ -n "$HIT" ]]; then
-    BANNED_HITS+="### Pattern: \`$pat\`\n\n\`\`\`\n$HIT\n\`\`\`\n\n"
+    BANNED_HITS+="### Pattern: \`$pat\`"$'\n\n```\n'"$HIT"$'\n```\n\n'
   fi
 done
 
 if [[ -n "$BANNED_HITS" ]]; then
-  printf '%b' "$BANNED_HITS"
+  printf '%s' "$BANNED_HITS"
   BLOCKERS=$((BLOCKERS + 1))
 else
   echo "Clean. (Note: redacted placeholder pattern list — populate BANNED_PATTERNS for real scan.)"
@@ -140,7 +141,7 @@ if [[ "$METAPHOR_COUNT" -gt 3 ]]; then
   echo "Lines:"
   echo
   echo '```'
-  grep -nE "\\b${CORE_METAPHOR}(s)?\\b" "$BODY_FILE" || true
+  grep -niE "\\b${CORE_METAPHOR}(s)?\\b" "$BODY_FILE" || true
   echo '```'
   BLOCKERS=$((BLOCKERS + 1))
 fi
@@ -163,11 +164,11 @@ STRUCT_HITS=""
 for pat in "${STRUCT_PATTERNS[@]}"; do
   HIT=$(grep -niE "$pat" "$BODY_FILE" || true)
   if [[ -n "$HIT" ]]; then
-    STRUCT_HITS+="### Pattern: \`$pat\`\n\n\`\`\`\n$HIT\n\`\`\`\n\n"
+    STRUCT_HITS+="### Pattern: \`$pat\`"$'\n\n```\n'"$HIT"$'\n```\n\n'
   fi
 done
 if [[ -n "$STRUCT_HITS" ]]; then
-  printf '%b' "$STRUCT_HITS"
+  printf '%s' "$STRUCT_HITS"
   BLOCKERS=$((BLOCKERS + 1))
 else
   echo "Clean. (Note: redacted placeholder pattern list — populate STRUCT_PATTERNS for real scan.)"

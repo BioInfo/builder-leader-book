@@ -16,4 +16,4 @@ if [ -n "$SINCE" ]; then
   ARGS+=("$SINCE")
 fi
 
-exec ${TOPIC_SWEEP_ROOT:-/path/to/topic-platform-sweep}/substack-pool.sh "${ARGS[@]}"
+exec "${TOPIC_SWEEP_ROOT:?set it to your topic-platform-sweep scripts directory}/substack-pool.sh" "${ARGS[@]}"

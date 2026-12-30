@@ -2,9 +2,9 @@
 
 Companion exercises to *Builder-Leader: The AI Exoskeleton That Crosses the Gap.*
 
-Each entry is short, concrete, and done in your own terminal on your own files. No simulator, no sandbox, no enrollment, no progress tracking. The book tells you what to do; the field guide tells you how.
+Nine short exercises you do in your own terminal, on your own files. There's nothing to sign up for.
 
-There's also a standalone, interactive version of this same nine-part guide on AIXplore: each entry is its own post with the exercise running as a live widget in the browser (a scorecard, a calculator, a tracker) instead of on paper. Read either version first; they're independent write-ups of the same nine exercises, not duplicates of each other. Start at [ai.rundatarun.io/series/builder-leader-field-guide](https://ai.rundatarun.io/series/builder-leader-field-guide), or jump straight to the bundled [Field Guide Toolkit](https://ai.rundatarun.io/series/builder-leader-field-guide/toolkit) to run all nine in one sitting.
+AIXplore has an interactive version, where each exercise is a post with a scorecard, calculator or tracker you use in the browser. The write-ups are different, so read either one first. Start at [ai.rundatarun.io/series/builder-leader-field-guide](https://ai.rundatarun.io/series/builder-leader-field-guide), or use the [Field Guide Toolkit](https://ai.rundatarun.io/series/builder-leader-field-guide/toolkit) to run all nine in one sitting.
 
 | # | Title | Time | Kind | Interactive version |
 |---|---|---|---|---|
@@ -18,4 +18,4 @@ There's also a standalone, interactive version of this same nine-part guide on A
 | 08 | [From One Operator to a Team (weeks 6-10)](08-from-one-to-a-team.md) | 4 weeks | Three exercises | [AIXplore](https://ai.rundatarun.io/ai-development-agents/field-guide-08-one-operator-to-a-team) |
 | 09 | [Leading From the Other Side (month 3+)](09-leading-from-other-side.md) | ~1 hour, quarterly | Three checkpoints | [AIXplore](https://ai.rundatarun.io/ai-development-agents/field-guide-09-leading-from-the-other-side) |
 
-Read the chapter first. Then come here. The exercises don't replace the argument; they apply it.
+Read the chapter first. Then come here. The exercises apply what the chapter argues.

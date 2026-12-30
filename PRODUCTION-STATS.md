@@ -1,8 +1,8 @@
 # Production stats
 
-A single page summarizing what went into producing *Builder-Leader: The AI Exoskeleton That Crosses the Gap*.
+The numbers behind *Builder-Leader: The AI Exoskeleton That Crosses the Gap*.
 
-The book ships at 33,673 words across 11 manuscript artifacts (preface, nine chapters, epilogue), assembled into a 120-page typeset PDF and a structurally-clean EPUB.
+The book is 33,673 words: a preface, nine chapters and an epilogue. It comes as a 120-page PDF and an EPUB.
 
 ## Manuscript
 
@@ -17,15 +17,15 @@ The book ships at 33,673 words across 11 manuscript artifacts (preface, nine cha
 | Chapter | Words |
 |---|---:|
 | Preface | 1,784 |
-| 1 — Two Groups Speaking Past Each Other | 3,887 |
-| 2 — What You See From the Other Side | 4,138 |
-| 3 — Why Your Org Can't Cross Institutionally | 2,764 |
-| 4 — The Harness and What's In It | 3,396 |
-| 5 — The Builder Inside | 3,368 |
-| 6 — Start With Claude Code | 3,513 |
-| 7 — Building Your Personal Harness | 3,103 |
-| 8 — From One Operator to a Team | 2,785 |
-| 9 — Leading From the Other Side | 3,472 |
+| 1. Two Groups Speaking Past Each Other | 3,887 |
+| 2. What You See From the Other Side | 4,138 |
+| 3. Why Your Org Can't Cross Institutionally | 2,764 |
+| 4. The Harness and What's In It | 3,396 |
+| 5. The Builder Inside | 3,368 |
+| 6. Start With Claude Code | 3,513 |
+| 7. Building Your Personal Harness | 3,103 |
+| 8. From One Operator to a Team | 2,785 |
+| 9. Leading From the Other Side | 3,472 |
 | Epilogue | 1,463 |
 
 ## Research
@@ -39,11 +39,11 @@ The book ships at 33,673 words across 11 manuscript artifacts (preface, nine cha
 | Claims tracked in claims-to-verify queue | 363 lines |
 | Claims promoted to verified-claims | 108 lines |
 
-Research floor enforced by `book-platform-sweep`: at least six raw research files per chapter, sourced across Perplexity, Hacker News (with comment bodies), Reddit (with post bodies), Grok x_search, Gemini grounded search, and a shared Substack pool. Discovery sweep ("surprise me") plus per-URL body extraction layered on top.
+`book-platform-sweep` requires at least six raw research files per chapter, sourced across Perplexity, Hacker News (with comment bodies), Reddit (with post bodies), Grok x_search, Gemini grounded search, and a shared Substack pool. On top of that there is a discovery sweep ("surprise me") and a pass that pulls the text of each URL.
 
-## Rigor pipeline
+## Review stages
 
-The book passed nine sequential stages.
+The book went through nine stages in order.
 
 | Stage | Pass type | Per-chapter artifact | Manuscript-wide summary |
 |---|---|---|---|
@@ -63,12 +63,10 @@ The book passed nine sequential stages.
 | Manuscript-wide stage summaries | 4 |
 | Total factual claims extracted across all chapters | 169 |
 | Stage 6 (final gate) blockers caught after six prior passes | 2 |
-| Stage 6 author-judgment questions surfaced and resolved | 27 |
+| Stage 6 questions the author had to answer | 27 |
 
-## What this number is and isn't
+## Reading these numbers
 
-These stats are the production trace of one book by one author working through the framework in this repo. They are **not** an estimate of how long any nonfiction book takes to produce. They are also not an estimate of how long this same book would have taken with a different harness, or no harness, or a team of human collaborators.
+They describe one book by one author. They don't tell you how long a nonfiction book takes, or how long this one would have taken with a different setup or a team of people.
 
-What they are: an audit trail. The book exists as a finished artifact, the framework is documented, and the production is reproducible by anyone willing to operate the same pipeline against their own manuscript.
-
-The author bought the book at the table-stakes cost of any nonfiction project: research depth, judgment, rewrites, and time on his own keyboard reading what came back from the harness and deciding what to keep, what to cut, what to rewrite. The harness made the typing faster. The judgment was still his.
+The harness sped up the typing. The author still read everything and decided what stayed.

@@ -15,7 +15,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_DIR="$(dirname "$SCRIPT_DIR")"
 BOOK_ROOT="$(cd "$SKILL_DIR/../../.." && pwd)"
 CHAPTERS_DIR="$BOOK_ROOT/chapters"
-CANON_DIR="$BOOK_ROOT/canon"
 EXPORT_DIR="$BOOK_ROOT/export"
 TEMPLATES_DIR="$SKILL_DIR/templates"
 
@@ -85,6 +84,7 @@ fm_get() {
       if (match($0, "^"key":[[:space:]]*")) {
         val = substr($0, RLENGTH+1)
         gsub(/^[[:space:]]+|[[:space:]]+$/, "", val)
+        if (val ~ /^".*"$/) val = substr(val, 2, length(val) - 2)   # drop YAML quotes
         print val
         exit
       }
@@ -119,7 +119,9 @@ TMPDIR="$(mktemp -d "${TMPDIR:-/tmp}/book-export-XXXXXX")"
 trap 'rm -rf "$TMPDIR"' EXIT
 
 MANUSCRIPT="$TMPDIR/manuscript.md"
+EPUB_MANUSCRIPT="$TMPDIR/manuscript-epub.md"   # markdown headings; EPUB drops raw LaTeX
 : > "$MANUSCRIPT"
+: > "$EPUB_MANUSCRIPT"
 
 strip_fm() {
   # Remove YAML frontmatter (opening ---\n...\n--- block at start of file).
@@ -133,7 +135,6 @@ strip_fm() {
 }
 
 for f in "${CHAPTER_FILES[@]}"; do
-  num="$(fm_get "$f" chapter)"
   title="$(fm_get "$f" title)"
   [[ -z "$title" ]] && title="$(basename "$f" .md)"
 
@@ -146,11 +147,13 @@ for f in "${CHAPTER_FILES[@]}"; do
   # so pandoc's TOC and running heads pull from our title cleanly.
   printf '\\chapter{%s}\n\n' "$title" >> "$MANUSCRIPT"
 
-  strip_fm "$f" | awk '
+  BODY="$(strip_fm "$f" | awk '
     BEGIN { seen_h1=0 }
     /^# / && !seen_h1 { seen_h1=1; next }   # drop the first H1 (already injected as \chapter{})
     { print }
-  ' >> "$MANUSCRIPT"
+  ')"
+  printf '%s\n' "$BODY" >> "$MANUSCRIPT"
+  printf '\n\n# %s\n\n%s\n' "$title" "$BODY" >> "$EPUB_MANUSCRIPT"
 done
 
 echo "Assembled $(wc -l <"$MANUSCRIPT" | tr -d ' ') lines."
@@ -231,15 +234,15 @@ fi
 # ---------------------------------------------------------------------------
 if (( WANT_EPUB )); then
   echo "Building $EPUB_OUT ..."
-  pandoc "$MANUSCRIPT" \
-    -f markdown+smart+fenced_divs+raw_tex \
+  pandoc "$EPUB_MANUSCRIPT" \
+    -f markdown+smart+fenced_divs \
     -o "$EPUB_OUT" \
     --toc --toc-depth=1 \
     --top-level-division=chapter \
-    -V title="Builder-Leader" \
-    -V subtitle="The AI Exoskeleton That Crosses the Gap" \
-    -V author="Justin Johnson" \
-    -V lang=en-US \
+    -M title="Builder-Leader" \
+    -M subtitle="The AI Exoskeleton That Crosses the Gap" \
+    -M author="Justin Johnson" \
+    -M lang=en-US \
     2>> "$BUILD_LOG"
 fi
 

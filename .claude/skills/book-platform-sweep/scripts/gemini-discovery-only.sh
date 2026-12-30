@@ -8,7 +8,7 @@ set -e
 SLUG="$1"; shift
 PROMPT="$1"
 DATE=$(date +%Y-%m-%d)
-SINCE=$(date -v-90d +%Y-%m-%d)
+SINCE=$(date -v-90d +%Y-%m-%d 2>/dev/null || date -d '90 days ago' +%Y-%m-%d)
 DIR="${BOOK_ROOT:-$PWD}/research/${SLUG}/_raw-discovery"
 mkdir -p "$DIR"
 
