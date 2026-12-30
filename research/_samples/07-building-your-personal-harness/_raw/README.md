@@ -1,4 +1,4 @@
-# Chapter 8 — Raw Research Files
+# Chapter 7 — Raw Research Files
 
 Consolidated findings in `../findings.md`. Raw files are reference-grade material for the chapter on months 1-3 of the builder-leader ladder ("Building Your Personal Harness").
 

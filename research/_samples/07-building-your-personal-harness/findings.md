@@ -1,4 +1,4 @@
-# Research — Chapter 8: Building Your Personal Harness
+# Research — Chapter 7: Building Your Personal Harness
 
 **Chapter role:** Months 1-3 of the six-month builder-leader ladder. Reader has done weeks 1-2 (Ch 7). Now moves from using a pre-built setup to building their own: skills, memory, subagents, hooks, MCP servers.
 
